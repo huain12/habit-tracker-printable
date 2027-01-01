@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://huain12.github.io/habit-tracker-printable/sitemap.xml

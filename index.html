@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Printable Habit Tracker Generator | StreakSheet</title><meta name="description" content="Make a free printable monthly or weekly habit tracker in a minute. Add your habits, pick a theme, print on US Letter or A4, or download PDF/PNG.">
+<link rel="canonical" href="https://huain12.github.io/habit-tracker-printable/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="StreakSheet">
+<meta property="og:title" content="Free Printable Habit Tracker Generator | StreakSheet"><meta property="og:description" content="Make a free printable monthly or weekly habit tracker in a minute. Add your habits, pick a theme, print on US Letter or A4, or download PDF/PNG.">
+<meta property="og:url" content="https://huain12.github.io/habit-tracker-printable/"><meta property="og:image" content="https://huain12.github.io/habit-tracker-printable/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free Printable Habit Tracker Generator | StreakSheet">
+<meta name="twitter:description" content="Make a free printable monthly or weekly habit tracker in a minute. Add your habits, pick a theme, print on US Letter or A4, or download PDF/PNG."><meta name="twitter:image" content="https://huain12.github.io/habit-tracker-printable/og-image.png">
+<meta name="theme-color" content="#2f6f4e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "StreakSheet Habit Tracker Printable Generator", "url": "https://huain12.github.io/habit-tracker-printable/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free printable monthly and weekly habit tracker generator with custom habits, themes, print, PDF and PNG download."}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head><body>
+<header class="site"><a class="logo" href="index.html">Streak<span>Sheet</span></a>
+<nav><a href="index.html">Habit Tracker</a><a href="monthly-habit-tracker.html">Monthly</a><a href="daily-habit-tracker.html">Daily</a><a href="habit-chart.html">Habit Chart</a><a href="how-to.html">How To</a></nav>
+<button id="themeBtn" type="button">Dark</button></header>
+<main>
+<h1>Free Printable Habit Tracker Generator</h1>
+<p class="lede">Type your habits, pick a month and a colour theme, and print a clean monthly habit tracker in under a minute. No sign-up, no app — just a sheet on the fridge and a box to tick every day.</p>
+<div class="ad-slot"></div>
+<div class="ad-slot"></div>
+<div class="tool">
+<section class="panel" aria-label="Tracker settings">
+<label class="field" for="title">Tracker title</label>
+<input type="text" id="title" value="My Habit Tracker" maxlength="60">
+<label class="field" for="month">Month</label>
+<input type="month" id="month">
+<label class="field" for="mode">Layout</label>
+<select id="mode"><option value="monthly">Monthly grid (every day of the month)</option><option value="weekly">Weekly chart (Mon–Sun)</option></select>
+<label class="field" for="habits">Your habits (one per line, up to 15)</label>
+<textarea id="habits">Drink 8 glasses of water
+Walk 8,000 steps
+Read 20 pages
+No added sugar
+Sleep by 10:30 PM
+10 minutes of stretching
+Plan tomorrow</textarea>
+<div class="presets" aria-label="Habit presets">
+<button type="button" data-preset="morning">Morning routine</button>
+<button type="button" data-preset="health">Health</button>
+<button type="button" data-preset="study">Study</button>
+<button type="button" data-preset="kids">Kids</button>
+<button type="button" data-preset="fitness">Fitness</button>
+</div>
+<label class="field" for="theme">Colour theme</label>
+<select id="theme"><option value="forest">Forest Green</option><option value="ocean">Ocean Teal</option><option value="plum">Plum</option><option value="terracotta">Terracotta</option><option value="ink">Ink Navy</option></select>
+<label class="field" for="mark">Tick style</label>
+<select id="mark"><option value="box">Check boxes</option><option value="circle">Circles</option><option value="star">Stars</option></select>
+<label class="field" for="paper">Paper size</label>
+<select id="paper"><option value="letter">US Letter (USA / Canada)</option><option value="a4">A4 (UK / Australia / Europe)</option></select>
+<div>
+<button class="btn" id="printBtn" type="button">Print</button>
+<button class="btn alt" id="pdfBtn" type="button">Download PDF</button>
+<button class="btn alt" id="pngBtn" type="button">Download PNG</button>
+</div>
+<p>Printing is free and instant. PDF and PNG downloads open one short ad first, then your file downloads.</p>
+</section>
+<section aria-label="Preview">
+<canvas id="preview" width="1650" height="1275"></canvas>
+<h2>Today&rsquo;s check-in</h2>
+<p>Tick today&rsquo;s habits here too — it is saved only in this browser, on this device.</p>
+<div id="checkinList"></div>
+<p id="checkinTotals"></p>
+</section>
+</div>
+<div id="gateModal" hidden role="dialog" aria-modal="true"><div class="modal"><h2>Your download is almost ready</h2><p>Step 1 opens one ad in a new tab. Come back here and Step 2 activates.</p><button id="gateStep1" type="button">Step 1: Open Ad &amp; Continue</button><button id="gateStep2" type="button" disabled class="disabled">Step 2: Download Now</button><button id="gateClose" type="button">Cancel</button></div></div>
+<div class="ad-slot"></div>
+<div class="ad-slot"></div>
+<h2>Why a paper habit tracker works</h2>
+<p>A visible sheet beats a forgotten app notification. When your tracker lives on the fridge, bathroom mirror or desk, every empty box is a quiet reminder and every tick is a small win you can see building up. Research on habit formation consistently shows that self-monitoring — simply recording whether you did the thing — is one of the strongest predictors of sticking with a new routine.</p>
+<p>Start smaller than you think. Five habits you complete daily will change your month more than fifteen you abandon by the second week. Use the presets above for a morning routine, health, study, kids or fitness, then edit the lines so every habit is specific: &ldquo;walk 8,000 steps&rdquo; works better than &ldquo;exercise more&rdquo; because you always know whether the box gets ticked.</p>
+<div class="ad-slot"></div>
+<div class="ad-slot"></div>
+<h2>Monthly grid or weekly chart?</h2>
+<div class="cards">
+<div class="card"><h3><a href="monthly-habit-tracker.html">Monthly habit tracker</a></h3><p>One row per habit, one column per day. Best for seeing streaks and spotting the days of the week where you usually slip.</p></div>
+<div class="card"><h3><a href="daily-habit-tracker.html">Daily habit tracker</a></h3><p>A simple Mon–Sun weekly chart with bigger boxes. Best for kids, beginners, or a short list of daily non-negotiables.</p></div>
+<div class="card"><h3><a href="habit-chart.html">Habit chart ideas</a></h3><p>What to track, how to phrase habits, and ready-made lists for health, study, money and home routines.</p></div>
+</div>
+<div class="ad-slot"></div>
+<div class="ad-slot"></div>
+<h2>Make it stick: three rules</h2>
+<p><strong>Never miss twice.</strong> A blank day happens; two in a row is the start of quitting. <strong>Tick at the same time daily</strong> — after dinner or before bed works well. <strong>Review on Sunday.</strong> Look at which rows are full and which are empty, and shrink any habit that keeps failing until it is almost too easy to skip.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Is this habit tracker printable really free?</summary><p>Yes. Build your tracker, then print it straight from your browser at no cost. PDF and PNG downloads show one short ad first, which keeps the tool free.</p></details><details><summary>How many habits should I track at once?</summary><p>Most people do best with 5 to 8 habits. Fewer habits means a cleaner sheet and a better chance of filling every box. You can add up to 15 lines here if you want a full routine.</p></details><details><summary>Should I print on US Letter or A4?</summary><p>Choose US Letter if you are in the USA or Canada, and A4 in the UK, Australia and most of Europe. The tracker is landscape, so it fits a fridge door or planner binder nicely.</p></details><details><summary>Does the monthly grid handle February?</summary><p>Yes. Pick the month and the grid automatically uses the correct number of days, including 29 days in a leap-year February.</p></details><details><summary>Where is my data stored?</summary><p>Nowhere on a server. Your habits and today's check-ins are saved in your own browser's local storage on this device only.</p></details></section>
+<div class="ad-slot"></div>
+<div class="ad-slot"></div>
+</main>
+<footer class="site"><p><strong>StreakSheet</strong> — free printable habit trackers you make in a minute.</p>
+<p><a href="index.html">Habit Tracker</a><a href="monthly-habit-tracker.html">Monthly</a><a href="daily-habit-tracker.html">Daily</a><a href="habit-chart.html">Habit Chart</a><a href="how-to.html">How To</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>
+<p>Print at home on US Letter or A4. Your habits stay in your browser.</p></footer>
+<script src="assets/app.js"></script>
+<script src="assets/ads.js"></script>
+</body></html>
